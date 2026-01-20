@@ -4,18 +4,18 @@ import { useClientFilter } from '@/contexts/ClientFilterContext';
 import type { Tables, InsertDto } from '@/types/database';
 
 export function useEvents() {
-  const { selectedClients, isFiltered } = useClientFilter();
+  const { selectedClientId, isFiltered } = useClientFilter();
 
   return useQuery({
-    queryKey: ['events', selectedClients],
+    queryKey: ['events', selectedClientId],
     queryFn: async () => {
       let query = supabase
         .from('events')
         .select('*, clients(*)')
         .order('start_date', { ascending: true });
 
-      if (isFiltered) {
-        query = query.in('client_id', selectedClients);
+      if (isFiltered && selectedClientId) {
+        query = query.eq('client_id', selectedClientId);
       }
 
       const { data, error } = await query;

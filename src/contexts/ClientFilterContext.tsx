@@ -1,22 +1,23 @@
-import { createContext, useContext, useState, ReactNode } from 'react';
+import { createContext, useContext, useState } from 'react';
+import type { ReactNode } from 'react';
 
 interface ClientFilterContextType {
-  selectedClients: string[];
-  setSelectedClients: (clients: string[]) => void;
+  selectedClientId: string | null;
+  setSelectedClientId: (clientId: string | null) => void;
   isFiltered: boolean;
 }
 
 const ClientFilterContext = createContext<ClientFilterContextType | null>(null);
 
 export function ClientFilterProvider({ children }: { children: ReactNode }) {
-  const [selectedClients, setSelectedClients] = useState<string[]>([]);
+  const [selectedClientId, setSelectedClientId] = useState<string | null>(null);
 
   return (
     <ClientFilterContext.Provider
       value={{
-        selectedClients,
-        setSelectedClients,
-        isFiltered: selectedClients.length > 0,
+        selectedClientId,
+        setSelectedClientId,
+        isFiltered: selectedClientId !== null,
       }}
     >
       {children}
